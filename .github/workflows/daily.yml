@@ -1,0 +1,32 @@
+name: AI news bot
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # هر روز ۰۹:۰۰ به وقت تهران (زمان‌ها UTC است)
+  workflow_dispatch:        # دکمه‌ی اجرای دستی
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python bot.py
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Save sent links
+        if: always()
+        run: |
+          [ -f sent.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sent.json
+          git diff --cached --quiet || (git commit -m "update sent links" && git push)
