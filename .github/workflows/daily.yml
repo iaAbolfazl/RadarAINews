@@ -2,7 +2,7 @@ name: AI news bot
 
 on:
   schedule:
-    - cron: "30 5 * * *"   # هر روز ۰۹:۰۰ به وقت تهران (زمان‌ها UTC است)
+    - cron: "30 */2 * * *"   # هر روز ۰۹:۰۰ به وقت تهران (زمان‌ها UTC است)
   workflow_dispatch:        # دکمه‌ی اجرای دستی
 
 permissions:
