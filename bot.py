@@ -20,6 +20,7 @@ FEEDS = {
     'Google DeepMind': 'https://deepmind.google/blog/rss.xml',
     'Google Research': 'https://research.google/blog/rss/',
     'Google AI': 'https://blog.google/innovation-and-ai/technology/ai/rss/',
+    'Microsoft': 'https://news.microsoft.com/source/topics/ai/feed/',
     'NVIDIA': 'https://blogs.nvidia.com/feed/',
     'AWS Machine Learning': 'https://aws.amazon.com/blogs/machine-learning/feed/',
     'Hugging Face': 'https://huggingface.co/blog/feed.xml',
@@ -44,6 +45,7 @@ FEEDS = {
     'MarkTechPost': 'https://www.marktechpost.com/feed/',
     # متخصصان و جامعه
     'Simon Willison': 'https://simonwillison.net/atom/everything/',
+    'Import AI': 'https://importai.substack.com/feed',
     'Interconnects': 'https://www.interconnects.ai/feed',
     'Last Week in AI': 'https://lastweekin.ai/feed',
     'Ahead of AI': 'https://magazine.sebastianraschka.com/feed',
@@ -172,22 +174,14 @@ def ask_model(messages):
     for model in models:
         for attempt in range(2):
             try:
-                r = requests.post(LLM_URL, json={"model": model, "messages": messages,
-                                                 "response_format": {"type": "json_object"}},
+                r = requests.post(LLM_URL, json={"model": model, "messages": messages},
                                   headers=headers, timeout=180)
             except requests.RequestException as e:
                 print(f"مدل {model} پاسخ نداد: {type(e).__name__}")
                 break
             if r.ok:
-                try:
-                    content = r.json()["choices"][0]["message"]["content"]
-                    data = json.loads(content[content.index("{"): content.rindex("}") + 1], strict=False)
-                    news = data["news"]
-                except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
-                    print(f"جواب مدل {model} خراب بود ({type(e).__name__})؛ دوباره تلاش می‌کنم.")
-                    continue
                 print(f"مدل استفاده‌شده: {model}")
-                return news
+                return r.json()["choices"][0]["message"]["content"]
             print(f"خطای مدل {model}: {r.status_code} {r.text[:300]}")
             if r.status_code in (401, 403):
                 sys.exit("کلید LLM_API_KEY پذیرفته نشد.")
@@ -231,10 +225,10 @@ def analyze(items):
         '"pros":["",""],"cons":["",""]}]}'
     )
     messages = [{"role": "system", "content": system}, {"role": "user", "content": listing}]
-    news = ask_model(messages)
-    return [n for n in news
-            if isinstance(n, dict) and n.get("title") and n.get("summary")
-            and isinstance(n.get("id"), int) and 0 <= n["id"] < len(items)][:NEWS_COUNT]
+    content = ask_model(messages)
+    data = json.loads(content[content.index("{"): content.rindex("}") + 1])
+    return [n for n in data["news"]
+            if isinstance(n.get("id"), int) and 0 <= n["id"] < len(items)][:NEWS_COUNT]
 
 
 def format_message(n, item):
@@ -290,7 +284,7 @@ def nightly_digest():
              f'<a href="{html.escape(x["link"])}">{html.escape(str(x["title"])[:90])}</a>' for x in news[:15]]
     r = telegram("sendMessage", json={
         "chat_id": os.environ["TELEGRAM_CHAT_ID"], "parse_mode": "HTML",
-        "text": "🌙 <b>خلاصه‌ی امروز</b>\n\n" + "\n\n".join(lines),
+        "text": "🌙 <b>خلاصه‌ی امروز رادار ارمیا</b>\n\n" + "\n\n".join(lines),
         "disable_notification": quiet_now(), "link_preview_options": {"is_disabled": True}})
     if not r.ok:
         sys.exit(f"خطای تلگرام {r.status_code}: {r.text}")
