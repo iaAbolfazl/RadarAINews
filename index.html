@@ -46,6 +46,8 @@ article.hot{--c:var(--red)}
 .pill{background:var(--soft);border-radius:99px;padding:1px 10px;color:var(--ink)}
 article h3{margin:10px 0 4px;font-size:1.12rem;line-height:1.8}
 article p{margin:6px 0;color:#d5dee1}
+.step{display:inline-block;font-size:.8rem;margin:2px 0 2px 6px;border:1px solid var(--line)}
+@media (max-width:560px){.bar{position:static}}
 .more{width:100%;margin-top:8px;background:var(--soft);border:0;border-radius:12px;padding:6px}
 .detail{margin-top:10px}
 .box{border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--soft)}
@@ -79,6 +81,8 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;padding:32px 16px}
 </div>
 <nav class="bar" aria-label="جست‌وجو و فیلتر"><div class="wrap">
   <input id="q" class="search" type="search" placeholder="🔍 جست‌وجو: ویدیو، OpenAI، رایگان…" aria-label="جست‌وجو">
+  <div class="chips" id="domains" aria-label="حوزه"></div>
+  <div class="chips" id="stages" aria-label="مرحله‌ی تولید" hidden></div>
   <div class="chips" id="views"></div>
   <div class="chips" id="cats"></div>
 </div></nav>
@@ -94,12 +98,14 @@ const DATA="https://raw.githubusercontent.com/iaAbolfazl/RadarAINews/main/archiv
 const CATS={video:"🎬 ویدیو",image:"🎨 تصویر و سه‌بعدی",audio:"🎵 موسیقی و صدا",llm:"💬 مدل زبانی",agents:"🧠 عامل هوشمند",code:"💻 کدنویسی",infra:"⚙️ زیرساخت",robotics:"🤖 رباتیک",science:"🔬 علم",safety:"🛡 ایمنی",business:"💼 کسب‌وکار",other:"📌 سایر"};
 const IMP={high:"🔥 مهم",interesting:"⭐ جالب",normal:"📎 معمولی"};
 const VIEWS={all:"همه",high:"🔥 مهم‌ها",today:"امروز",saved:"🔖 ذخیره‌شده‌ها"};
+const STUDIO={animation:["🎞 انیمیشن",{idea:"ایده و فیلم‌نامه",board:"استوری‌برد و انیماتیک",design:"طراحی شخصیت و محیط",rig:"ریگ و حرکت",render:"رندر و کامپوزیت"}],motion:["🌀 موشن",{idea:"ایده و مودبورد",styleframe:"استایل‌فریم",animate:"متحرک‌سازی",type:"تایپوگرافی",output:"صدا و خروجی"}],comic:["💥 کمیک",{story:"داستان و فیلم‌نامه",design:"طراحی شخصیت",layout:"صفحه‌بندی و پنل",ink:"خط‌گیری و رنگ",letter:"لترینگ و انتشار"}]};
+const studioOf=n=>(n.studio||[]).filter(x=>x&&STUDIO[x.domain]&&STUDIO[x.domain][1][x.stage]);
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const norm=s=>String(s).toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/‌/g," ");
 const fa=n=>n.toLocaleString("fa-IR");
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran"}).format(new Date());
-let news=[],cat="",view="all",limit=20,saved=new Set();
+let news=[],domain="",stage="",cat="",view="all",limit=20,saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem("saved")||"[]"))}catch{}
 
 function card(n){
@@ -107,6 +113,7 @@ function card(n){
   const top=el("div",null,"top");
   top.append(el("span",CATS[n.category]||CATS.other,"pill"),el("span",`${IMP[n.importance]||IMP.normal} · ${String(n.date).slice(11,16)}`));
   a.append(top,el("h3",n.title),el("p",n.summary));
+  for(const x of studioOf(n))a.append(el("span",`${STUDIO[x.domain][0]} ← ${STUDIO[x.domain][1][x.stage]}`,"pill step"));
   if(n.use)a.append(el("p","💡 "+n.use));
   const detail=el("div",null,"detail");detail.hidden=true;
   for(const [label,items,cls] of [["✅ مزایا",n.pros,"pro"],["⚠️ معایب",n.cons,"con"]]){
@@ -134,8 +141,9 @@ function card(n){
 function render(){
   const q=norm($("q").value.trim());
   const found=news.filter(n=>(!cat||n.category===cat)&&
+    (!domain||studioOf(n).some(x=>x.domain===domain&&(!stage||x.stage===stage)))&&
     (view==="all"||(view==="high"&&n.importance==="high")||(view==="today"&&String(n.date).startsWith(today))||(view==="saved"&&saved.has(n.link)))&&
-    (!q||norm([n.title,n.summary,n.use,n.source,n.original_title,CATS[n.category],...(n.pros||[]),...(n.cons||[])].join(" ")).includes(q)));
+    (!q||norm([...studioOf(n).flatMap(x=>[STUDIO[x.domain][0],STUDIO[x.domain][1][x.stage]]),n.title,n.summary,n.use,n.source,n.original_title,CATS[n.category],...(n.pros||[]),...(n.cons||[])].join(" ")).includes(q)));
   const list=$("list");list.replaceChildren();let day="",grid;
   for(const n of found.slice(0,limit)){
     const d=String(n.date).slice(0,10);
@@ -146,7 +154,7 @@ function render(){
   if(!found.length){
     const box=el("div",null,"empty");
     box.append(el("p",news.length?(view==="saved"?"هنوز خبری ذخیره نکرده‌ای.":"خبری با این فیلتر پیدا نشد."):"رادار روشن است؛ اولین خبرها به‌زودی اینجا می‌آیند. 📡"));
-    if(news.length){const r=el("button","پاک کردن فیلترها","more");r.onclick=()=>{$("q").value="";cat="";view="all";chips();reset()};box.append(r)}
+    if(news.length){const r=el("button","پاک کردن فیلترها","more");r.onclick=()=>{$("q").value="";domain=stage=cat="";view="all";chips();reset()};box.append(r)}
     list.append(box);
   }
   $("count").textContent=found.length?`${fa(found.length)} خبر`:"";
@@ -159,6 +167,9 @@ function chips(){
     const b=el("button",label);b.type="button";b.setAttribute("aria-pressed",key===current);
     if(count&&key){const c=news.filter(n=>n.category===key).length;if(c)b.append(el("small",fa(c)))}
     b.onclick=()=>{pick(key);chips();reset()};return b}))};
+  make($("domains"),[["","همه‌ی حوزه‌ها"],...Object.entries(STUDIO).map(([k,v])=>[k,v[0]])],domain,k=>{domain=k;stage=""});
+  $("stages").hidden=!domain;
+  if(domain)make($("stages"),[["","همه‌ی مرحله‌ها"],...Object.entries(STUDIO[domain][1])],stage,k=>stage=k);
   make($("views"),Object.entries(VIEWS),view,k=>view=k);
   make($("cats"),[["","همه‌ی دسته‌ها"],...Object.entries(CATS)],cat,k=>cat=k,true);
 }
