@@ -187,8 +187,6 @@ TOPICS_FILE = Path("topics.txt")       # موضوع‌هایی که تیم خو�
 CONFIG_FILE = Path("config.js")        # تنظیمات سایت (آدرس و کلید عمومی Supabase)
 SITE_URL = os.getenv("SITE_URL") or "https://iaAbolfazl.github.io/RadarAINews/"
 # تصویر جایگزین برای خبرهایی که عکس ندارند (فایل‌ها کنار سایت‌اند)
-FALLBACK_ART = {"news": "team", "tool": "merchant", "tutorial": "farmer", "trailer": "dragon", "work": "birds",
-                "event": "chest", "business": "chest", "ai": "mage", "research": "lab", "other": "team"}
 TEHRAN = timezone(timedelta(hours=3, minutes=30))
 OFFICIAL = {"OpenAI", "Google DeepMind", "Google AI", "NVIDIA", "Hugging Face"}
 IMPORTANCE = {"high": "🔥 مهم", "interesting": "⭐ جالب", "normal": "📎 معمولی"}
@@ -312,6 +310,67 @@ def page_media(url):
     article = re.search(r"<article\b.*?</article>", r.text, re.S)
     video = video_url(meta.get("og:video")) or iframe_video(article[0] if article else r.text)
     return meta.get("og:image") or meta.get("twitter:image"), video
+
+
+def image_size(data):
+    """ابعاد عکس از چند ده کیلوبایت اول فایل؛ اگر قالب ناشناخته باشد None"""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"GIF8":
+        return int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data) and data[i] == 0xFF:
+            marker = data[i + 1]
+            if marker == 0xFF:
+                i += 1
+                continue
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    return None
+
+
+def good_image(url):
+    """True: باکیفیت، False: کوچک یا نامناسب، None: نشد بررسی کرد"""
+    try:
+        with requests.get(url, timeout=30, stream=True, headers={"User-Agent": USER_AGENT}) as r:
+            r.raise_for_status()
+            if "svg" in r.headers.get("content-type", ""):
+                return False
+            data = b""
+            for chunk in r.iter_content(16384):
+                data += chunk
+                if image_size(data) or len(data) > 300_000:
+                    break
+    except requests.RequestException:
+        return None
+    size = image_size(data)
+    if not size:
+        return None
+    width, height = size
+    return width >= 500 and height >= 260 and 0.4 <= width / height <= 3.2
+
+
+def best_image(link, *images):
+    """اولین عکس باکیفیت از خودِ خبر؛ عکس کوچک و نامناسب کنار گذاشته می‌شود"""
+    unknown = None
+    for url in dict.fromkeys(urljoin(link, x) for x in images if x):
+        verdict = good_image(url)
+        if verdict:
+            return url
+        if verdict is None:
+            unknown = unknown or url
+    return unknown
 
 
 def url_key(url):
@@ -842,13 +901,15 @@ def send_photo(chat, image, caption):
 
 def send(text, item, category="other"):
     chat = os.environ["TELEGRAM_CHAT_ID"]
-    if "news.google.com" not in item["link"] and not (item.get("image") and item.get("video")):
-        image, video = page_media(item["link"])
-        item["image"] = item.get("image") or image
+    page_image = None
+    if "news.google.com" not in item["link"]:
+        page_image, video = page_media(item["link"])
         item["video"] = item.get("video") or video
         if video and item["video"] != item["link"] and "تماشای ویدیو" not in text:
             text += f'\n▶️ <a href="{html.escape(item["video"])}">تماشای ویدیو</a>'
-    video, image = item.get("video"), item.get("image")
+    # فقط عکسِ خودِ خبر؛ اگر عکس خوبی ندارد، پست بدون عکس فرستاده می‌شود
+    item["image"] = best_image(item["link"], page_image, item.get("image"))
+    video, image = item.get("video"), item["image"]
     preview = {"is_disabled": True}
     if video and urlsplit(video).path.endswith(".mp4"):
         r = telegram("sendVideo", json={"chat_id": chat, "video": video, "caption": text, "parse_mode": "HTML",
@@ -858,11 +919,8 @@ def send(text, item, category="other"):
     elif video:
         # پیش‌نمایش بزرگ یوتیوب/ویمئو بالای متن؛ در خود تلگرام پخش می‌شود
         preview = {"url": video, "prefer_large_media": True, "show_above_text": True}
-    if "url" not in preview:
-        fallback = f"{SITE_URL}art-{FALLBACK_ART.get(category, 'team')}.jpg"
-        for picture in (urljoin(item["link"], image) if image else None, fallback):
-            if picture and (r := send_photo(chat, picture, text)):
-                return message_id(r)
+    if "url" not in preview and image and (r := send_photo(chat, image, text)):
+        return message_id(r)
     r = telegram("sendMessage", json={
         "chat_id": chat, "text": text, "parse_mode": "HTML", "disable_notification": quiet_now(),
         "link_preview_options": preview})
