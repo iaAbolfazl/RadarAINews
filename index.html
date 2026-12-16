@@ -591,6 +591,54 @@ body[data-view=animation] .hero{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .badge:hover{translate:0 -3px}
 .badge.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);translate:-120% 0}
 @media (prefers-reduced-motion:no-preference){.badge.on::after{animation:bshine 4.5s ease-in-out infinite}.badge.on .ic{animation:pop .6s cubic-bezier(.3,1.7,.5,1)}@keyframes bshine{0%,55%{translate:-120% 0}85%,100%{translate:120% 0}}}
+/* ===== نسخه‌ی ۱۶: سرچ شناور، فاصله‌ها، مهلت‌ها ===== */
+:root{--s1:8px;--s2:16px;--s3:24px}
+.sbox{flex:none!important;width:44px;height:44px;margin-inline-start:auto;position:relative;z-index:60}
+.sbox .search{position:absolute;inset-block-start:0;inset-inline-start:0;width:44px!important;height:44px;padding:0!important;color:transparent;caret-color:var(--c);cursor:pointer;transition:width .4s cubic-bezier(.3,1.2,.4,1),padding .3s,box-shadow .3s}
+.sbox .search::placeholder{color:transparent}
+.sbox .search::-webkit-search-cancel-button{display:none}
+.sbox .sico{inset-inline-start:12px;z-index:2}
+.sbox:hover .sico,.sbox.has .sico{color:var(--c)}
+.sbox.has::after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:10px;height:10px;border-radius:50%;background:#e8641e;border:2px solid var(--card);z-index:3}
+.sbox.open .search{width:min(440px,calc(100vw - 32px))!important;padding:0 46px 0 16px!important;color:var(--text,inherit);cursor:text;box-shadow:0 14px 34px -12px #2fb4d3bb,0 0 0 4px #2fb4d320}
+.sbox.open .search::placeholder{color:var(--mute)}
+.sbox.open .sico{color:var(--c);scale:1.12}
+.sbox kbd{display:none}
+#sugg{inset-inline-start:0;inset-inline-end:auto;width:min(440px,calc(100vw - 32px))}
+.sbox:not(.open) #sugg{display:none}
+@media (max-width:700px){.sbox{flex:none!important;margin:0 0 0 auto}.sbox.open{position:fixed;top:10px;inset-inline:16px;width:auto;height:44px;z-index:90}.sbox.open .search{width:100%!important}.sbox.open #sugg{width:auto;inset-inline:0}}
+/* ریل‌ها و فاصله‌ها */
+.layout>nav .tabs button{position:relative}
+.nb{position:absolute!important;top:2px!important;inset-inline-end:2px!important;left:auto;right:auto;min-width:0!important;width:11px;height:11px;padding:0!important;border-radius:50%;font-size:0!important;background:#ee3d4b;border:2px solid var(--card,#1b1d22);box-sizing:content-box;translate:none}
+#ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+body[data-view=home] .hero{height:clamp(170px,19vw,240px)}
+@media (min-width:1180px){
+  .layout{grid-template-columns:112px minmax(0,1fr) 236px!important;gap:0 24px!important;padding-inline-end:24px}
+  .layout>nav{right:16px!important;--ts:clamp(24px,calc((100vh - 130px)/13 - 31px),34px)}
+  .layout>nav .tabs{gap:6px!important;padding:4px 8px!important}
+  .layout>nav .tabs button,.layout>nav #moreBtn{margin:0;border-radius:calc(var(--ts)*.5);overflow:visible;isolation:isolate}
+  .layout>nav .tabs button.on,.layout>nav .tabs button[aria-current]{margin-block:2px}
+  .siderail{gap:var(--s2)!important}
+}
+@media (min-width:1180px) and (max-height:700px){.layout>nav{--ts:clamp(24px,calc((100vh - 130px)/13 - 18px),34px)}.layout>nav .tabs{gap:3px!important}}
+/* سلام و چیپ‌ها */
+.greet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s2) var(--s3);margin:var(--s2) 0 var(--s2)}
+.gtxt small{font-size:.95rem}.gtxt strong{font-size:clamp(1.3rem,3.4vw,1.9rem)}
+.gstats{display:grid;grid-template-columns:repeat(3,minmax(116px,1fr));gap:var(--s1);flex-wrap:nowrap}
+.gchip{height:62px;border-radius:20px;padding:0 12px 0 14px;gap:10px;justify-content:flex-start}
+.gchip .tile{width:38px;height:38px;border-radius:12px;flex:none}
+.gchip .gt{display:grid;line-height:1.3;text-align:start}.gchip .gt strong{font-size:1.15rem}.gchip .gt small{font-size:.74rem}
+@media (max-width:700px){.greet{grid-template-columns:1fr}.gstats{grid-template-columns:repeat(3,1fr)}.gchip{height:auto;flex-direction:column;padding:10px 4px;gap:4px;text-align:center}.gchip .gt{text-align:center}}
+.dash2{align-items:start;gap:var(--s2);margin-top:var(--s2)}.dash{gap:var(--s2)}
+.panel.dues.slim{padding:14px 16px;align-self:start;gap:8px}
+.dues.slim h4{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.dues.slim h4 .more{margin-inline-start:auto;background:none;border:0;color:var(--c);font-size:.8rem;padding:0}
+.dues.slim .dueitem{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px}
+.dues.slim .dd{flex:none;min-width:58px;text-align:center;font-size:.78rem;font-weight:700;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.dues.slim .dd.hot{background:#e5604d33;color:#e5604d}
+.dues.slim .dt{min-width:0;flex:1;display:grid;gap:5px;font-size:.88rem}
+.dues.slim .dt>*:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dues.slim .bar{height:5px}
 </style>
 </head>
 <body>
@@ -1226,7 +1274,7 @@ function todayCard(){
 function greetRow(){
   const h=new Date().getHours(),g=h<5?"شب بخیر":h<12?"صبح بخیر":h<17?"ظهر بخیر":h<20?"عصر بخیر":"شب بخیر",nm=myName().split(" ")[0];
   const fresh=news.filter(n=>String(n.date).slice(0,10)>=today).length,due=news.filter(n=>deadlineOf(n)&&daysLeft(n.deadline)<=14).length;
-  const chip=(icon,num,label,to)=>{const b=btn("gchip","",()=>go(to),tile(icon),el("strong","",fa(num)),el("small","",label));return b};
+  const chip=(icon,num,label,to)=>btn("gchip","",()=>go(to),tile(icon),el("span","gt",el("strong","",fa(num)),el("small","",label)));
   return el("div","greet",el("div","gtxt",el("small","",g+(nm?"،":"")),el("strong","",nm||"به رادار ارمیا خوش آمدی")),
     el("div","gstats",chip("home",fresh,"خبر امروز","home"),chip("events",due,"مهلت نزدیک","events"),chip("saved",saved.size,"ذخیره‌ی من","saved")));
 }
@@ -1248,10 +1296,10 @@ function statPanel(){
   return el("section","panel stat",el("h4","",ic("flask"),"آمار رادار"),el("div","donutwrap",svg),chips);
 }
 function duePanel(){
-  const due=news.filter(deadlineOf).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,4);
-  return el("section","panel dues",el("h4","",ic("events"),"مهلت‌های پیش رو"),...(due.length?due.map(n=>{
+  const due=news.filter(deadlineOf).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,3);
+  return el("section","panel dues slim",el("h4","",ic("events"),"مهلت‌های پیش رو",btn("more","همه ‹",()=>go("events"))),...(due.length?due.map(n=>{
     const d=daysLeft(n.deadline),fill=Math.max(6,Math.min(100,100-d/30*100)),bar=el("i","");bar.style.setProperty("--w",fill+"%");if(d<=3)bar.classList.add("hot");
-    return el("div","dueitem",el("div","",title(n),el("small","",leftText(n.deadline))),el("span","bar",bar))}):[el("p","note","مهلت نزدیکی ثبت نشده؛ فراخوان‌ها که بیایند اینجا می‌بینی.")]),btn("big","تقویم کامل ‹",()=>go("events")));
+    const t=title(n);return el("div","dueitem",el("span","dd"+(d<=3?" hot":""),d<=0?"امروز":fa(d)+" روز"),el("div","dt",t,el("span","bar",bar)))}):[el("p","note","مهلت نزدیکی ثبت نشده؛ فراخوان‌ها که بیایند اینجا می‌بینی.")]));
 }
 const carousel=(row)=>{const w=el("div","carousel",row),a=btn("arrow","",()=>row.scrollBy({left:-340,behavior:"smooth"}),ic("chev"));a.setAttribute("aria-label","بعدی");a.querySelector(".ic").style.rotate="0deg";w.append(a);return w};
 function paintTicker(){
@@ -1761,12 +1809,19 @@ function paintSugg(){
     btn("all",all.length?`همه‌ی نتیجه‌ها (${fa(all.length)}) ‹`:"نتیجه‌ای پیدا نشد",()=>{sugg.hidden=true;q=v;limit=18;render()}));
   sugg.hidden=false;
 }
-$("q").oninput=()=>{if(!$("q").value.trim()){q="";sugg.hidden=true;render();return}paintSugg()};
+const sbox=document.querySelector(".sbox");let sTimer=0;
+function sOpen(){clearTimeout(sTimer);sbox.classList.add("open")}
+function sClose(force){clearTimeout(sTimer);sTimer=setTimeout(()=>{const qi=$("q");if(!force&&document.activeElement===qi&&qi.value.trim())return;sbox.classList.remove("open");sugg.hidden=true;qi.blur();sbox.classList.toggle("has",!!qi.value.trim())},force?0:320)}
+$("q").addEventListener("focus",sOpen);
+sbox.addEventListener("click",()=>{sOpen();$("q").focus()});
+sbox.addEventListener("mouseenter",()=>clearTimeout(sTimer));
+sbox.addEventListener("mouseleave",()=>{if(sbox.classList.contains("open"))sClose()});
+$("q").oninput=()=>{sOpen();if(!$("q").value.trim()){q="";sugg.hidden=true;render();return}paintSugg()};
 $("q").onkeydown=e=>{
   if(e.key==="Enter"){q=norm($("q").value.trim());sugg.hidden=true;limit=18;render()}
-  if(e.key==="Escape"){sugg.hidden=true;$("q").blur()}};
-addEventListener("click",e=>{if(!e.target.closest(".sbox"))sugg.hidden=true});
-addEventListener("keydown",e=>{if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.querySelector("dialog[open]")){e.preventDefault();$("q").focus()}});
+  if(e.key==="Escape"){sClose(true)}};
+addEventListener("click",e=>{if(!e.target.closest(".sbox")){sugg.hidden=true;if(sbox.classList.contains("open"))sClose(true)}});
+addEventListener("keydown",e=>{if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.querySelector("dialog[open]")){e.preventDefault();sOpen();$("q").focus()}});
 // صفحه‌ی ورودی: فقط بار اول هر نشست
 (()=>{
   const sp=$("splash");
@@ -1911,10 +1966,10 @@ function paintUnread(){
   if(!visit){visit={};const t=Date.now();for(const k in VIEWPOOL)visit[k]=t;store("visit",visit)}
   if(VIEWPOOL[view]){visit[view]=Date.now();store("visit",visit)}
   for(const b of navButtons()){
-    const k=b.dataset.v,f=VIEWPOOL[k],t=b.querySelector(".tile");if(!t)continue;t.querySelector(".nb")?.remove();
+    const k=b.dataset.v,f=VIEWPOOL[k],t=b.querySelector(".tile");if(!t)continue;b.querySelector(".nb")?.remove();t.querySelector(".nb")?.remove();b.title=VIEWS[k]?VIEWS[k][1]:"";delete b.dataset.unread;
     if(!f||k===view)continue;
     const c=news.filter(n=>Date.parse(n.date)>(visit[k]||0)&&f(n)).length;
-    if(c)t.append(el("i","nb",c>99?"۹۹+":fa(c)));
+    if(c){b.append(el("i","nb"));b.dataset.unread=c;b.title=(VIEWS[k]?VIEWS[k][1]:"")+" · "+fa(c)+" خبر تازه"}
   }
 }
 // ===== نصب روی گوشی =====
