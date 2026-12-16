@@ -46,7 +46,6 @@ SOURCES = {
         "CG Channel": "https://www.cgchannel.com/feed/",
         "80 Level": "https://80.lv/feed",
         "BlenderNation": "https://www.blendernation.com/feed/",
-        "CG Cookie": "https://cgcookie.com/feeds/blog.rss",
         "Reallusion Magazine": "https://magazine.reallusion.com/feed/",
         "Storyboard Art": "https://storyboardart.org/blog/feed/",
         "Storyboard Artists": "https://storyboardartists.com/feed/",
@@ -82,7 +81,6 @@ SOURCES = {
         "Simon Spurrier": "https://www.simonspurrier.com/blog?format=rss",
         "Good Comics for Kids": "https://goodcomicsforkids.slj.com/feed/",
         "Fantagraphics": "https://blog.fantagraphics.com/feed/",
-        "2000 AD": "https://2000ad.com/feed/",
         "Anime News Network": "https://www.animenewsnetwork.com/all/rss.xml",
         "Anime UK News": "https://animeuknews.net/feed",
         "Anime Herald": "https://animeherald.com/feed/",
@@ -117,7 +115,6 @@ SOURCES = {
         "Lester Banks": "https://lesterbanks.com/feed/",
         "The Pixel Lab": "https://www.thepixellab.net/feed",
         "C4Dzone": "https://www.c4dzone.com/en/feed/",
-        "Concept Art World": "https://conceptartworld.com/feed/",
         "Concept Art Empire": "https://conceptartempire.com/feed/",
         "Lines and Colors": "http://linesandcolors.com/category/concept-art/feed/",
         "GN: Blender رسمی": gn('site:blender.org OR "Blender Foundation"', days=2),
@@ -163,7 +160,6 @@ TRAILER_CHANNELS = {
     "DreamWorks": "@DreamWorks",
     "Sony Animation": "@SonyAnimation",
     "Illumination": "@Illumination",
-    "Aardman": "@aardman",
     "Cartoon Saloon": "@CartoonSaloon",
     "LAIKA": "@LAIKAStudios",
     "GKIDS": "@GKIDSTV",
@@ -938,7 +934,15 @@ def remind_deadlines():
 
 def telegram(method, **kwargs):
     token = os.environ["TELEGRAM_TOKEN"]
-    return requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=60, **kwargs)
+    last = None
+    for attempt in range(3):
+        try:
+            return requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=60, **kwargs)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            print(f"اتصال به تلگرام قطع شد (تلاش {attempt + 1}/3)")
+            time.sleep(4 * (attempt + 1))
+    raise last
 
 
 def message_id(response):
@@ -1130,13 +1134,20 @@ def send_news():
         if any(same_story(title, t) for t in done):
             continue
         done.append(title)
-        msg = send(format_message(n, item), item, n.get("category"))
+        try:
+            msg = send(format_message(n, item), item, n.get("category"))
+        except Exception as e:
+            # یک خبر ناموفق نباید کل اجرا را خراب کند؛ دفعه‌ی بعد دوباره امتحان می‌شود
+            print(f"ارسال خبر ناموفق بود و به نوبت بعد موکول شد: {e}")
+            done.pop()
+            continue
         archive(n, item, msg)
         sent.append(item["link"])
         save(sent)
         time.sleep(2)
     # خبرهای بررسی‌شده و انتخاب‌نشده هم دیگر دوباره بررسی نمی‌شوند
-    save(sent + [i["link"] for i in items if i["link"] not in sent])
+    failed = {items[n["id"]]["link"] for n in chosen} - set(sent)
+    save(sent + [i["link"] for i in items if i["link"] not in sent and i["link"] not in failed])
 
 
 if __name__ == "__main__":
