@@ -639,6 +639,43 @@ body[data-view=home] .hero{height:clamp(170px,19vw,240px)}
 .dues.slim .dt{min-width:0;flex:1;display:grid;gap:5px;font-size:.88rem}
 .dues.slim .dt>*:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dues.slim .bar{height:5px}
+/* ===== نسخه‌ی ۱۷ ===== */
+.sbox{margin-inline-start:12px!important}
+#install[hidden]+#theme,#install:not([hidden]){margin-inline-start:auto}
+.sbox.open .search{width:clamp(250px,calc(100vw - 620px),440px)!important}
+#sugg{width:clamp(250px,calc(100vw - 620px),440px)}
+.dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:start}
+.dash3 .artcard{min-height:150px}
+@media (max-width:900px){.dash3{grid-template-columns:minmax(0,1fr)}}
+.totop{position:fixed;bottom:22px;inset-inline-start:22px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--c);display:grid;place-items:center;opacity:0;pointer-events:none;translate:0 12px;transition:.25s;box-shadow:0 10px 24px #0005}
+.totop .ic{rotate:90deg}.totop.show{opacity:1;pointer-events:auto;translate:0 0}
+body.present nav,body.present .siderail,body.present .topbar,body.present .hero,body.present footer,body.present #ticker,body.present .acts,body.present .totop{display:none!important}
+body.present .layout{display:block!important;padding:0!important}
+body.present .wrap{max-width:1000px;margin:0 auto;font-size:1.25rem}
+body.present .dgroup,body.present .panel.digest{font-size:1.3rem}
+@media (min-width:1180px){
+  .layout{padding-inline-start:12px}
+  .layout>nav{position:sticky!important;top:12px!important;right:auto!important;left:auto!important;width:auto!important;height:auto!important;max-height:none!important;display:block!important;align-self:start;margin-top:8px!important}
+  .layout>nav .navrow{max-height:calc(100vh - 24px)!important;overflow-y:auto!important;overflow-x:hidden;scrollbar-width:none;width:92px;margin-inline:auto}
+  .layout>nav .navrow::-webkit-scrollbar{display:none}
+  .layout>nav .tabs{overflow:visible!important}
+  .layout>nav{--ts:clamp(26px,calc((100vh - 120px)/13 - 14px),34px)}
+  .layout>nav .more{padding:0 6px 6px}
+  .layout>nav #moreMenu{position:static!important;display:grid;gap:6px;min-width:0;padding:8px 0 0;margin-top:6px;background:none;border:0;border-top:1px dashed var(--line);border-radius:0;box-shadow:none;transform-origin:top;animation:mdrop .28s ease}
+  .layout>nav #moreMenu[hidden]{display:none}
+  .layout>nav #moreMenu button{flex-direction:column;align-items:center;gap:2px;padding:2px;width:100%;font-size:clamp(.56rem,1.5vh,.7rem);text-align:center;border-radius:calc(var(--ts)*.5);position:relative}
+  .layout>nav #moreMenu .tile{width:var(--ts);height:var(--ts);border-radius:calc(var(--ts)*.34)}
+  .layout>nav #moreMenu .tile .ic{width:calc(var(--ts)*.62);height:calc(var(--ts)*.62)}
+  .layout>nav #moreBtn .tile .ic{transition:rotate .25s}
+  .layout>nav #moreBtn[aria-expanded=true] .tile .ic{rotate:90deg}
+  @keyframes mdrop{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+}
+@media (min-width:1180px) and (max-height:799px){.layout>nav .tabs button,.layout>nav #moreBtn,.layout>nav #moreMenu button{font-size:0!important;gap:0}}
+/* فوتر وسط‌چین */
+footer{flex-direction:column!important;justify-content:center;text-align:center!important;gap:10px!important}
+footer img{width:72px}
+footer p{margin-inline:auto;text-align:center;max-width:560px}
+@media (min-width:1180px){footer{padding-right:148px;padding-left:284px}}
 </style>
 </head>
 <body>
@@ -1418,10 +1455,10 @@ function paintRails(){
   const box=(name,icon,...kids)=>el("section","side",el("h4","",tile(icon),name),...kids);
   $("side1").replaceChildren(...[top.length?box("برترهای هفته","events",el("ol","",...top.map(n=>el("li","",title(n))))):null,
     due.length?box("مهلت‌ها","saved",...due.map(n=>el("div","due",el("small","",leftText(n.deadline)),title(n)))):null,
-    pollBox(),badgesBox()].filter(Boolean));
+    ].filter(Boolean));
   const trailer=news.find(n=>n.category==="trailer");
   const cta=btn("artcard","",()=>go("ask"),el("span","","چیزی لازم داری؟"),el("strong","","درخواست بده"));cta.style.backgroundImage=`url("${art("birds")}")`;
-  $("side2").replaceChildren(...[trailer?box("تازه‌ترین تریلر","trailer",media(trailer),title(trailer)):null,topWorkBox(),cta].filter(Boolean));
+  $("side2").replaceChildren(...[trailer?box("تازه‌ترین تریلر","trailer",media(trailer),title(trailer)):null,topWorkBox()].filter(Boolean));
 }
 
 // ---------- کتابخانه ----------
@@ -1666,6 +1703,9 @@ const RENDER={
   const feat=todayCard();const urg=urgentPanel(feat&&feat._n);
   out.push(el("div","dash",...[feat,urg].filter(Boolean)));
   out.push(el("div","dash2",statPanel(),duePanel()));
+  {const cta=btn("artcard","",()=>go("ask"),el("span","","چیزی لازم داری؟"),el("strong","","درخواست بده"));cta.style.backgroundImage=`url("${art("birds")}")`;
+   const mine=[pollBox(),badgesBox(),cta].filter(Boolean);
+   if(mine.length)out.push(heading("فضای من","me","me"),el("div","dash3",...mine))}
   const strip=(text,items,target,extra,icon=target)=>{if(items.length)out.push(heading(text,target,icon),carousel(el("div","row",...items.slice(0,8).map(n=>card(n,extra)))))};
   if(!profile)out.push(banner("تخصصت را بگو تا رادار برایت شخصی شود.","شروع",()=>wizard()));
   else strip("برای تو",forYou(),"foryou",{use:true});
@@ -1793,7 +1833,9 @@ $("tabs").append(...ORDER.map(tab));$("moreMenu").append(...MORE.map(tab));
 $("moreBtn").append(el("span","tile",ic("more")),"بیشتر");
 $("moreBtn").onclick=e=>{e.stopPropagation();showMore($("moreMenu").hidden)};
 addEventListener("click",e=>{if(!e.target.closest(".more"))showMore(false)});
-addEventListener("keydown",e=>{if(e.key==="Escape")showMore(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){showMore(false);document.body.classList.remove("present");try{document.fullscreenElement&&document.exitFullscreen()}catch{}}});
+{const up=btn("totop","",()=>scrollTo({top:0,behavior:"smooth"}),ic("chev"));up.setAttribute("aria-label","بالای صفحه");up.title="بالای صفحه";document.body.append(up);
+ const f=()=>up.classList.toggle("show",scrollY>700);addEventListener("scroll",f,{passive:true});f()}
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#n="))return openLinked();const v=location.hash.slice(1)||"home";
   if(v.startsWith("tool=")){const t=decodeURIComponent(v.slice(5));if(view!=="tool"||toolName!==t)openTool(t);return}
   if(v!==view)go(v)});
@@ -1914,7 +1956,8 @@ RENDER.digest=function(){
   out.push(el("div","acts",
     btn("a-share","",async()=>{try{await navigator.clipboard.writeText(text);toast("متن خبرنامه کپی شد")}catch{toast("کپی نشد")}},ic("link"),"کپی متن"),
     btn("a-share","",()=>open_(`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${encodeURIComponent(text)}`),ic("share"),"ارسال در تلگرام"),
-    btn("a-card","",()=>print(),ic("news"),"چاپ یا PDF")));
+    btn("a-card","",()=>print(),ic("news"),"چاپ یا PDF"),
+    btn("a-card","",()=>{document.body.classList.add("present");try{document.documentElement.requestFullscreen?.()}catch{}toast("برای خروج Esc بزن")},ic("fire"),"حالت ارائه")));
   for(const [k,items] of groups)out.push(el("section","dgroup panel digest",el("h4","",ic(CATICON[k]),CATS[k]),el("ol","",...items.slice(0,8).map(n=>el("li","",title(n))))));
   return out;
 };
