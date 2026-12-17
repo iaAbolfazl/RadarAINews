@@ -744,6 +744,8 @@ h2 button{font-size:.82rem;font-weight:600;opacity:.9}
 }
 ol{list-style-type:persian;padding-inline-start:1.6em}
 ol li::marker{color:var(--c);font-weight:700}
+.media .ytfb{position:absolute;inset-block-end:10px;inset-inline-start:10px;z-index:5;padding:7px 14px;border-radius:99px;background:#000c;color:#fff;font-size:.78rem;font-weight:600;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:.2s}
+.media .ytfb:hover{background:var(--c);transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -1648,7 +1650,8 @@ function media(n,playable=true){
       e.stopPropagation();
       const p=el(v.file?"video":"iframe");
       if(v.file){p.controls=p.autoplay=true}else{p.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";p.referrerPolicy="strict-origin-when-cross-origin";p.title=n.title}
-      p.src=v.src;box.replaceChildren(p)},el("span","",ic("play")));
+      p.src=v.src;box.replaceChildren(p);
+      if(!v.file){const ext=String(n.video||n.link||"");if(/^https:\/\//.test(ext)){const l=el("a","ytfb","اگر پخش نشد، در سایت اصلی ببین ↗");l.href=ext;l.target="_blank";l.rel="noopener";l.onclick=ev=>ev.stopPropagation();box.append(l)}}},el("span","",ic("play")));
     b.setAttribute("aria-label","پخش ویدیو: "+n.title);box.append(b);
   }
   return box;
