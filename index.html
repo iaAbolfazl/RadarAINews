@@ -720,6 +720,28 @@ body[data-view=about] .studio strong{display:block;font-size:1.15rem;margin-bott
   .sbox.open #sugg,.squick{top:calc(var(--sd,64px) + 54px)!important}
   .sbox.open::after{height:calc(var(--sd,64px) - 40px)!important}
 }
+/* ===== نسخه‌ی ۲۱: سلسله‌مراتب نوشتار، فاصله‌ی برچسب‌ها، ترتیب آخر نوار ===== */
+:root{--fs-hero:clamp(1.9rem,4.6vw,2.9rem);--fs-h2:1.32rem;--fs-h3:1.04rem;--fs-body:.95rem;--fs-meta:.78rem}
+.hero h1{font-size:var(--fs-hero)!important;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.hero p{font-size:1.02rem;font-weight:400;opacity:.92;line-height:1.9}
+h2{font-size:var(--fs-h2);font-weight:800;margin:30px 0 14px}
+h2 button{font-size:.82rem;font-weight:600;opacity:.9}
+.panel h4,.side h4{font-size:1rem;font-weight:800}
+.title{font-size:var(--fs-h3);font-weight:700;line-height:1.75}
+.card p,.body p,.panel p,.info p{font-size:var(--fs-body);font-weight:400;line-height:1.95;color:var(--text)}
+.meta{font-size:var(--fs-meta);font-weight:500}
+.today .title,.today .body .title{font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:800;line-height:1.55}
+.today .label{font-size:.76rem;font-weight:700;letter-spacing:.02em}
+.gtxt small{font-weight:500;color:var(--mute)}.gtxt strong{font-weight:800}
+.gchip .gt strong{font-weight:800}.gchip .gt small{font-weight:500}
+.dueitem .dt,.dues .dt{font-weight:600}
+.chips button{font-weight:600}
+@media (min-width:1180px){
+  .topbar>nav .tabs button{gap:6px!important;padding:4px 0 3px!important;font-weight:600;line-height:1.35}
+  .topbar>nav .tabs button[aria-current=page]{font-weight:800}
+  .topbar>nav .tabs button[data-v=ask]{margin-inline-start:8px;position:relative}
+  .topbar>nav .tabs button[data-v=ask]::before{content:"";position:absolute;inset-block:6px;inset-inline-start:-5px;border-inline-start:1px dashed var(--line);pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -825,8 +847,8 @@ function coverURL(n){
 }
 
 // منوی اصلی در یک خط؛ بقیه زیر «بیشتر»
-const ORDER=["home","foryou","animation","comic","motion","ai","tools","tutorial","library","ask","talk","about"];
-const MORE=["trailer","events","archive","digest","trials","works","saved"];
+const ORDER=["home","foryou","animation","comic","motion","ai","tools","tutorial","library","talk"];
+const MORE=["trailer","events","archive","digest","trials","works","ask","saved","about"];
 // مجموعه‌آیکن تخت و یک‌دست (۲۴×۲۴)
 const soft='opacity=".5"',line='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS={
