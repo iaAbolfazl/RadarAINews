@@ -742,6 +742,8 @@ h2 button{font-size:.82rem;font-weight:600;opacity:.9}
   .topbar>nav .tabs button[data-v=ask]{margin-inline-start:8px;position:relative}
   .topbar>nav .tabs button[data-v=ask]::before{content:"";position:absolute;inset-block:6px;inset-inline-start:-5px;border-inline-start:1px dashed var(--line);pointer-events:none}
 }
+ol{list-style-type:persian;padding-inline-start:1.6em}
+ol li::marker{color:var(--c);font-weight:700}
 </style>
 </head>
 <body>
@@ -1868,8 +1870,9 @@ function render_(){
   const hero=$("hero");hero.hidden=!!q;
   // خانه در شب تصویر شبانه دارد
   const picture=view==="home"&&document.documentElement.dataset.theme==="dark"?"general":image;
-  const scene=SCENEVIEWS.includes(view);
-  Object.assign(hero.style,{backgroundImage:scene?`url("${sceneURL(view,color)}")`:`url("${art(picture)}")`,backgroundPosition:scene?"left center":picture==="general"?"center 22%":position,backgroundSize:scene?"cover":size||"cover",backgroundRepeat:"no-repeat",backgroundColor:size&&!scene?"#3a3a3a":""});
+  const PICS={works:["sheet","left 55%"],trials:["troll","100% 58%","200%"],foryou:["archer","left 30%"],talk:["bird","left 26%"]},pic=PICS[view];
+  const scene=!pic&&SCENEVIEWS.includes(view);
+  Object.assign(hero.style,{backgroundImage:scene?`url("${sceneURL(view,color)}")`:`url("${art(pic?pic[0]:picture)}")`,backgroundPosition:pic?pic[1]:scene?"left center":picture==="general"?"center 22%":position,backgroundSize:pic?(pic[2]||"cover"):scene?"cover":size||"cover",backgroundRepeat:"no-repeat",backgroundColor:size&&!scene?"#3a3a3a":""});
   hero.querySelector("h1").textContent=view==="tool"?toolName:head;hero.querySelector("p").textContent=sub;
   {let d=hero.querySelector(".deco");if(!d){d=el("i","deco");hero.prepend(d)}d.hidden=!DECOS[view];d.style.backgroundImage=DECOS[view]?`url("${decoURL(view,color)}")`:""}
   if(!$("box").open)seoView();
