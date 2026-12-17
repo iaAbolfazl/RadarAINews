@@ -714,6 +714,12 @@ body[data-view=about] .studio strong{display:block;font-size:1.15rem;margin-bott
 .badges .badge .ic{width:26px;height:26px;flex:none}
 .badges .badge small{font-size:.58rem;line-height:1.25;max-width:100%;text-align:center;white-space:normal}
 .brow .badge{aspect-ratio:auto}
+/* فاصله‌ی کادر سرچ از نوار آیکون‌ها */
+@media (min-width:1180px){
+  .sbox.open .search{inset-block-start:var(--sd,64px)!important}
+  .sbox.open #sugg,.squick{top:calc(var(--sd,64px) + 54px)!important}
+  .sbox.open::after{height:calc(var(--sd,64px) - 40px)!important}
+}
 </style>
 </head>
 <body>
@@ -1903,7 +1909,7 @@ const sbox=document.querySelector(".sbox");let sTimer=0;
 const SQ=["Blender","After Effects","Toon Boom","ComfyUI","تریلر","فراخوان","جشنواره","آموزش"],PH=["جست‌وجو در اخبار…","دنبال کدام ابزار می‌گردی؟","تریلر، فراخوان، آموزش…","مثلاً: Blender"];
 const squick=el("div","squick",el("small","","جست‌وجوی سریع"),el("div","qchips",...SQ.map(t=>btn("qchip",t,()=>{$("q").value=t;$("q").focus();$("q").dispatchEvent(new Event("input"))}))));
 sbox.append(squick);let phI=0,phT=0;
-function sOpen(){clearTimeout(sTimer);sbox.classList.add("open");squick.hidden=!!$("q").value.trim();clearInterval(phT);phT=setInterval(()=>{if(!sbox.classList.contains("open")){clearInterval(phT);return}if(!$("q").value){phI=(phI+1)%PH.length;$("q").placeholder=PH[phI]}},2400)}
+function sOpen(){clearTimeout(sTimer);{const tb=document.querySelector(".topbar").getBoundingClientRect(),sb=sbox.getBoundingClientRect();sbox.style.setProperty("--sd",Math.max(56,Math.round(tb.bottom-sb.top+10))+"px")}sbox.classList.add("open");squick.hidden=!!$("q").value.trim();clearInterval(phT);phT=setInterval(()=>{if(!sbox.classList.contains("open")){clearInterval(phT);return}if(!$("q").value){phI=(phI+1)%PH.length;$("q").placeholder=PH[phI]}},2400)}
 function sClose(force){clearTimeout(sTimer);sTimer=setTimeout(()=>{const qi=$("q");if(!force&&document.activeElement===qi&&qi.value.trim())return;sbox.classList.remove("open");sugg.hidden=true;qi.blur();sbox.classList.toggle("has",!!qi.value.trim())},force?0:320)}
 $("q").addEventListener("focus",sOpen);
 sbox.addEventListener("click",()=>{sOpen();$("q").focus()});
