@@ -95,6 +95,11 @@ SOURCES = {
         "GitHub: Tahoma2D": "https://github.com/tahoma2d/tahoma2d/releases.atom",
         "GitHub: Synfig": "https://github.com/synfig/synfig/releases.atom",
         "GitHub: Natron": "https://github.com/NatronGitHub/Natron/releases.atom",
+        "GitHub: Pencil2D": "https://github.com/pencil2d/pencil2d/releases.atom",
+        "GitHub: Shotcut": "https://github.com/mltframework/shotcut/releases.atom",
+        "GitHub: ComfyUI Frontend": "https://github.com/Comfy-Org/ComfyUI_frontend/releases.atom",
+        "GitHub: Diffusers": "https://github.com/huggingface/diffusers/releases.atom",
+        "Blender": "https://www.blender.org/feed/",
         "GN: پلاگین و افزونه": gn('"After Effects plugin" OR "Blender add-on" OR "Blender addon"', days=2),
         "GN: نسخه\u200cی تازه": gn('"animation software" OR "motion design tool" OR "comic software" release', days=2),
         "GN: ابزار ویدیوی هوش مصنوعی": gn('Runway OR Kling OR "Google Veo" OR "Luma AI" video'),
@@ -184,7 +189,7 @@ CONFIG_FILE = Path("config.js")        # تنظیمات سایت (آدرس و ک
 SITE_URL = os.getenv("SITE_URL") or "https://iaAbolfazl.github.io/RadarAINews/"
 # تصویر جایگزین برای خبرهایی که عکس ندارند (فایل‌ها کنار سایت‌اند)
 TEHRAN = timezone(timedelta(hours=3, minutes=30))
-OFFICIAL = {"OpenAI", "Google DeepMind", "Google AI", "NVIDIA", "Hugging Face"}
+OFFICIAL = {"OpenAI", "Google DeepMind", "Google AI", "NVIDIA", "Hugging Face", "Blender"}
 IMPORTANCE = {"high": "🔥 مهم", "interesting": "⭐ جالب", "normal": "📎 معمولی"}
 MATURITY = {"ready": "✅ آماده‌ی استفاده", "test": "🧪 قابل آزمایش", "research": "🔬 هنوز پژوهشی"}
 LIKES = {"👍", "❤", "🔥", "🥰", "👏", "😍", "🤩", "💯", "⚡", "🏆"}
