@@ -556,7 +556,36 @@ def fetch_news(sent):
     print(f"\nمنابع سالم: {len(feeds) - len(broken)} از {len(feeds)}")
     if broken:
         print("منابع خراب: " + "، ".join(broken))
+    try:
+        source_health(list(feeds), broken)
+    except Exception as error:  # بررسی سلامت منابع نباید کار بات را متوقف کند
+        print("بررسی سلامت منابع انجام نشد:", error)
     return items
+
+
+def source_health(names, broken):
+    """منبعی که پشت‌سرهم خراب باشد (حدود یک شبانه‌روز) به مدیر خبر داده می‌شود.
+    پیام فقط وقتی می‌رود که سکرت TELEGRAM_ADMIN_ID تنظیم شده باشد و هرگز به کانال نمی‌رود."""
+    import hashlib
+    state, bad = digest_state(), set(broken)
+    new, dead = {}, []
+    for name in names:
+        key = "bad" + hashlib.md5(name.encode()).hexdigest()[:8]
+        count = int(state.get(key, "0") or 0) + 1 if name in bad else 0
+        if count == 12:
+            dead.append(name)
+        if count or key in state:
+            new[key] = str(count)
+    for key in [k for k in state if k.startswith("bad") and k not in new]:
+        new[key] = "0"
+    for key, value in new.items():
+        if state.get(key) != value:
+            save_digest_state(key, value)
+    print(f"منبع‌های خراب پشت‌سرهم: {len(dead)} مورد تازه")
+    admin = os.environ.get("TELEGRAM_ADMIN_ID", "").strip()
+    if dead and admin:
+        text = "⚠️ این منبع‌ها حدود یک شبانه‌روز است خراب‌اند:\n" + "\n".join("• " + d for d in dead)
+        telegram("sendMessage", json={"chat_id": admin, "text": text})
 
 
 def article_text(url):

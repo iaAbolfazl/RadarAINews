@@ -1,0 +1,12 @@
+# منابع رایگان. هر خط: عنوان | لینک | توضیح کوتاه. این فایل را در گیت‌هاب ویرایش کن.
+Blender | https://www.blender.org | مدل‌سازی، انیمیشن و رندر، کاملاً رایگان
+Krita | https://krita.org | نقاشی دیجیتال و انیمیشن فریم‌به‌فریم
+Pencil2D | https://www.pencil2d.org | انیمیشن دوبعدی ساده و سبک
+OpenToonz | https://opentoonz.github.io | نرم‌افزار انیمیشن دوبعدی حرفه‌ای و متن‌باز
+Synfig Studio | https://www.synfig.org | انیمیشن برداری و حرکت استخوانی
+Poly Haven | https://polyhaven.com | مدل، تکسچر و HDRI رایگان (CC0)
+ambientCG | https://ambientcg.com | تکسچر و متریال رایگان (CC0)
+Freesound | https://freesound.org | افکت و صدای رایگان (مجوزها را بخوان)
+Google Fonts | https://fonts.google.com | فونت رایگان برای پروژه‌ها
+Mixamo | https://www.mixamo.com | ریگ و حرکت‌های آماده برای شخصیت سه‌بعدی
+Internet Archive | https://archive.org | کتاب، فیلم و منبع تاریخی؛ مجوز هر مورد را ببین

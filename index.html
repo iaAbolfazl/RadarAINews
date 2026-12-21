@@ -628,7 +628,7 @@ footer p{margin-inline:auto;text-align:center;max-width:560px}
   .layout{display:grid;grid-template-columns:236px minmax(0,1fr) 236px;gap:0 24px;padding-inline:24px;align-items:start;justify-content:center;max-width:1800px;margin-inline:auto}
   .layout>nav{grid-column:1/-1;grid-row:1;justify-self:center;margin:6px 0 14px}
   .layout>.wrap{grid-column:2;grid-row:2;width:100%;max-width:none;margin:0}
-  .userrail,.siderail{display:grid;gap:var(--s2);align-content:start;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none;grid-row:2;margin-top:0}
+  .userrail,.siderail{display:grid;gap:var(--s2);align-content:start;position:sticky;top:84px;grid-row:2;margin-top:0}
   .userrail{grid-column:1}.siderail{grid-column:3}
   .userrail:empty{display:none}
   .rail{display:grid!important;gap:var(--s2);position:static!important;margin:0!important;padding:0!important;max-height:none!important;overflow:visible!important}
@@ -660,7 +660,7 @@ body[data-view=about] .studio strong{display:block;font-size:1.15rem;margin-bott
   .topbar{position:sticky;top:0;z-index:50;background:var(--nav);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 20px!important;gap:10px}
   .topbar>nav{position:static!important;translate:none!important;opacity:1!important;pointer-events:auto!important;flex:1 1 0;min-width:0;width:auto;margin:0 6px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;container-type:inline-size;z-index:auto}
   .topbar>nav .navrow{max-width:none;margin:0;display:block}
-  .topbar>nav .tabs{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding:0;overflow:visible;max-width:none;--ts:clamp(24px,calc(100cqw / 20 - 15px),38px)}
+  .topbar>nav .tabs{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;padding:0;overflow:visible;max-width:none;--ts:clamp(24px,calc(100cqw / 21 - 15px),38px)}
   .topbar>nav .tabs button{flex:1 1 0;min-width:0;padding:3px 0;gap:2px;font-size:0;line-height:1.4;border-radius:14px;position:relative}
   .topbar>nav .tabs .tile{width:var(--ts);height:var(--ts);border-radius:calc(var(--ts)*.34)}
   .topbar>nav .tabs .tile .ic{width:calc(var(--ts)*.62);height:calc(var(--ts)*.62)}
@@ -685,10 +685,10 @@ body[data-view=about] .studio strong{display:block;font-size:1.15rem;margin-bott
 }
 /* ===== نسخه‌ی ۲۰: نام آیکون‌ها، سرچ پویا، نشان‌ها ===== */
 @property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
-.topbar>nav .tabs button{font-size:max(8.5px,calc(100cqw / 20 / 5.6))!important;white-space:normal;text-align:center;line-height:1.25;overflow:visible}
+.topbar>nav .tabs button{font-size:max(8.5px,calc(100cqw / 21 / 5.6))!important;white-space:normal;text-align:center;line-height:1.25;overflow:visible}
 .topbar>nav .tabs button>*{pointer-events:none}
-.topbar>nav .tabs{--ts:clamp(22px,calc(100cqw / 20 - 18px),36px)!important;align-items:flex-start}
-@container (min-width:900px){.tabs button{font-size:max(9px,calc(100cqw / 20 / 5.6))!important}}
+.topbar>nav .tabs{--ts:clamp(22px,calc(100cqw / 21 - 18px),36px)!important;align-items:flex-start}
+@container (min-width:900px){.tabs button{font-size:max(9px,calc(100cqw / 21 / 5.6))!important}}
 .sbox .search{border:2px solid transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--spin),#2fb4d3,#8b5cf6,#e8641e,#f2b84b,#2fb4d3) border-box!important;box-shadow:0 0 18px -6px #2fb4d3aa}
 @media (prefers-reduced-motion:no-preference){
   .sbox .search{animation:spin 7s linear infinite}
@@ -810,6 +810,25 @@ body.searching::after{content:"";position:fixed;inset:0;background:#05080acc;-we
 .dlcard:hover{translate:0 -4px;border-color:var(--c);box-shadow:0 18px 30px -18px var(--c)}
 .dltop{display:flex;align-items:center;gap:12px}.dlcard p{margin:0;color:var(--mute);line-height:1.9}.dlgo{color:var(--c);font-weight:700;font-size:.85rem}
 .dlsteps p{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.dlsteps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+
+/* ===== v25 ===== */
+dialog#lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;cursor:zoom-out}
+dialog#lb::backdrop{background:#000d;backdrop-filter:blur(6px)}
+dialog#lb img{position:absolute;inset:0;margin:auto;max-width:94vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 80px #000}
+dialog#lb .close{position:absolute;top:16px;inset-inline-start:16px}
+#box .media img,.work .media img{cursor:zoom-in}
+.media.mini iframe,.media.mini video{position:fixed!important;inset:auto auto 22px 22px!important;width:min(340px,72vw)!important;height:auto!important;aspect-ratio:16/9;z-index:60;border-radius:12px;box-shadow:0 12px 40px #000a;background:#000}
+.miniclose{display:none}
+.media.mini .miniclose{display:grid;position:fixed;inset:auto auto calc(22px + min(340px,72vw) * .5625 - 14px) 8px;z-index:61;width:28px;height:28px;border-radius:50%;border:0;background:#000b;color:#fff;place-items:center;padding:0;font-size:.8rem}
+.rv.in{translate:none}
+.chal{display:flex;gap:12px;align-items:center;border:1px dashed var(--c);border-radius:16px;padding:12px 16px;margin-bottom:var(--s2);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.chal b{color:var(--c)}
+.reslink{display:block;text-decoration:none;color:inherit}.reslink:hover{border-color:var(--c)}
+.reslink small{color:var(--c)}
+.wikibox ul{margin:6px 0 0;padding-inline-start:1.2em}.wikibox li{margin:4px 0}
+.nf{text-align:center}
+.nf form{display:flex;gap:8px;max-width:420px;margin:12px auto}
+.nf input{flex:1;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 </style>
 </head>
 <body>
@@ -837,6 +856,7 @@ body.searching::after{content:"";position:fixed;inset:0;background:#05080acc;-we
 <div id="splash" aria-hidden="true"><div class="rings"><span></span><span></span></div><img alt=""><p>رادار ارمیا</p></div>
 <dialog id="box"></dialog>
 <dialog id="me"></dialog>
+<dialog id="lb"></dialog>
 <div id="toast" role="status" hidden></div>
 <noscript><main style="padding:16px"><h1>رادار ارمیا</h1><p>مرجع فارسی خبر، ابزار، آموزش، تریلر و فراخوان‌های انیمیشن، موشن و کمیک. برای دیدن خبرها جاوااسکریپت را فعال کنید.</p></main></noscript>
 <script src="config.js"></script>
@@ -850,6 +870,8 @@ const LEVELICON={ready:"check",test:"flask",research:"lens"};
 const STAGES={animation:{idea:"ایده و فیلم‌نامه",board:"استوری‌برد و انیماتیک",design:"طراحی شخصیت و محیط",rig:"ریگ و حرکت",render:"رندر و کامپوزیت",general:"عمومی"},motion:{idea:"ایده و مودبورد",styleframe:"استایل‌فریم",animate:"متحرک‌سازی",type:"تایپوگرافی",output:"صدا و خروجی",general:"عمومی"},comic:{story:"داستان و فیلم‌نامه",design:"طراحی شخصیت",layout:"صفحه‌بندی و پنل",ink:"خط‌گیری و رنگ",letter:"لترینگ و انتشار",general:"عمومی"}};
 const DNAME={animation:"انیمیشن",comic:"کمیک",motion:"موشن"};
 const VIEWS={
+ wiki:["wiki","ویکی","ویکی و منابع تیم","اصطلاح‌ها، استاندارد کار، منابع رایگان و چالش هفتگی","chest","#2fa89a","center 30%"],
+ nf:["home","۴۰۴","این صفحه پیدا نشد","آدرس اشتباه است یا صفحه جابه‌جا شده","general","#e5604d","center 22%"],
  download:["download","دانلود","دانلود از بات تیم","کمیک، انیمیشن و موشن را از بات ارمیا بگیر","team","#e0743a","center 40%"],
  ask:["ask","درخواست","سؤال و درخواست","بپرس، یا بگو چه چیزی لازم داری","team","#c7702e","center 62%"],
  home:["home","خانه","رادار ارمیا","مرجع انیمیشن، موشن و کمیک: خبر، ابزار، آموزش و الهام","team","#2fb4d3","center 40%"],
@@ -918,11 +940,12 @@ function coverURL(n){
 
 // منوی اصلی در یک خط؛ بقیه زیر «بیشتر»
 const ORDER=["home","foryou","animation","comic","motion","ai","tools","tutorial","library","talk"];
-const MORE=["trailer","events","archive","digest","trials","works","download","ask","saved","about"];
+const MORE=["trailer","events","archive","digest","trials","works","wiki","download","ask","saved","about"];
 // مجموعه‌آیکن تخت و یک‌دست (۲۴×۲۴)
 const soft='opacity=".5"',line='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS={
  admin:`<path opacity=".5" d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="m8.500 12 2.500 2.500 4.500-5"/>`,
+ wiki:`<rect opacity=".5" x="4" y="3" width="16" height="18" rx="3"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 8h8M8 12h8M8 16h5"/>`,
  works:`<rect opacity=".5" x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-4 5 6z"/>`,
  about:`<circle opacity=".5" cx="12" cy="12" r="10"/><rect x="10.6" y="10" width="2.8" height="8" rx="1.4"/><circle cx="12" cy="6.8" r="1.7"/>`,
  more:`<circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/>`,
@@ -1515,6 +1538,8 @@ const extras=()=>[pollBox(),topWorkBox(),badgesBox()].filter(Boolean);
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
   setTimeout(()=>e.target.classList.remove("rv","in"),900)}),{rootMargin:"0px 0px -6% 0px"}):null;
+function fitRails(){document.querySelectorAll(".userrail,.siderail").forEach(r=>{r.style.position="static";const fits=r.offsetHeight<=innerHeight-100;r.style.position=fits?"sticky":"static"})}
+addEventListener("resize",()=>{clearTimeout(window._fr);window._fr=setTimeout(fitRails,150)});
 function reveal(){
   if(!io||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   document.querySelectorAll("#main article,#main .info,#main .term,#main .ask,#main .ref,#main .side").forEach(x=>{if(!x.classList.contains("rv")){x.classList.add("rv");io.observe(x)}});
@@ -1745,7 +1770,7 @@ function media(n,playable=true){
       e.stopPropagation();
       const p=el(v.file?"video":"iframe");
       if(v.file){p.controls=p.autoplay=true}else{p.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";p.referrerPolicy="strict-origin-when-cross-origin";p.title=n.title}
-      p.src=v.src;box.replaceChildren(p);
+      p.src=v.src;box.replaceChildren(p);watchMini(box,p);
       if(!v.file){const ext=String(n.video||n.link||"");if(/^https:\/\//.test(ext)){const l=el("a","ytfb","اگر پخش نشد، در سایت اصلی ببین ↗");l.href=ext;l.target="_blank";l.rel="noopener";l.onclick=ev=>ev.stopPropagation();box.append(l)}}},el("span","",ic("play")));
     b.setAttribute("aria-label","پخش ویدیو: "+n.title);box.append(b);
   }
@@ -1834,6 +1859,7 @@ function openNews(n){
   if(["tool","ai","tutorial","research"].includes(n.category))extra.append(btn("a-trial","",()=>{box.close();trialFor={tool:"",news_id:keyOf(n),note:""};go("trials")},ic("trials"),"ما امتحانش کردیم"));
   const lb=btn("a-later","",()=>{laterToggle(n);paintLater();toast(later.includes(n.link)?"به صف مطالعه رفت":"از صف برداشته شد")});
   const paintLater=()=>{lb.replaceChildren(ic("clock"),later.includes(n.link)?"در صف مطالعه":"بعداً می‌خوانم");lb.setAttribute("aria-pressed",later.includes(n.link))};paintLater();extra.append(lb);
+  if(["tool","ai","tutorial","research"].includes(n.category))extra.append(btn("a-botget","",()=>window.open("https://t.me/ErmiaHub_bot?start="+n.category,"_blank","noopener"),ic("download"),"دریافت از بات تیم"));
   extra.append(btn("a-card","",()=>shareCard(n),ic("share"),"کارت تصویری"));
   body.append(extra);
   if(saved.has(n.link))body.append(folderPicker(n));
@@ -1850,6 +1876,12 @@ function openNews(n){
 $("box").onclick=e=>{if(e.target===$("box"))$("box").close()};
 $("box").onclose=()=>{document.querySelector("nav").classList.remove("away");seoView();$("box").classList.remove("reading");$("box").replaceChildren();if(view==="saved")render()};
 
+{const lb=$("lb");lb.onclick=()=>lb.close();lb.onclose=()=>lb.replaceChildren();
+ document.addEventListener("click",e=>{const i=e.target.closest&&e.target.closest("#box .media img,.work .media img");if(!i||!i.src)return;e.stopPropagation();const z=el("img");z.alt="";z.referrerPolicy="no-referrer";z.src=i.currentSrc||i.src;const c=btn("close","✕",()=>lb.close());c.setAttribute("aria-label","بستن");lb.replaceChildren(z,c);lb.showModal()},true)}
+function watchMini(box,p){
+  if(box.closest("dialog")||!("IntersectionObserver"in window))return;
+  const x=btn("miniclose","✕",e=>{e.stopPropagation();io2.disconnect();box.classList.remove("mini");box.replaceChildren(el("div","noimg"));p.remove()});x.setAttribute("aria-label","بستن پخش‌کننده");box.append(x);
+  const io2=new IntersectionObserver(([en])=>{if(!box.isConnected||!p.isConnected){io2.disconnect();return}box.classList.toggle("mini",!en.isIntersecting&&en.boundingClientRect.top<0||!en.isIntersecting)},{threshold:.1});io2.observe(box)}
 const JOKES={home:"رادار روشن است و همه‌چیز زیر نظر است.",foryou:"چند سؤال جواب بده تا اینجا پر شود.",animation:"هنوز فریمی نیامده؛ چای بخور تا برسد.",comic:"پنل‌ها خالی‌اند؛ قلم‌مو آماده باش.",motion:"منحنی هنوز رسم نشده؛ کمی صبر.",ai:"مغز الکترونیکی هنوز دارد فکر می‌کند.",
   tools:"قفسه‌ی ابزار فعلاً خالی است.",tutorial:"کلاس هنوز شروع نشده.",library:"کتاب‌ها هنوز در راه‌اند.",trailer:"سالن تاریک است؛ فیلم هنوز نرسیده.",events:"صندوق فعلاً قفل است.",trials:"آزمایشگاه آماده‌ی اولین آزمایش است.",
   works:"تابلو منتظر اثر توست.",talk:"سکوت قبل از اولین حرف.",ask:"سؤالی نیست؛ دنیا آرام است.",saved:"قفسه خالی است؛ یک خبر را بپسند."};
@@ -1964,7 +1996,7 @@ function domainView(d,cls){
   return[steps,more(filter?all.filter(n=>inDomain(n,d,filter)):all,cls,n=>card(n))];
 }
 
-function render(){render_();if(loaded){paintTicker();reveal()}}
+function render(){render_();if(loaded){paintTicker();reveal();fitRails();setTimeout(fitRails,600)}}
 function render_(){
   const [,label,head,sub,image,color,position,size]=VIEWS[view];
   document.body.dataset.view=view;markSeen();
@@ -1990,11 +2022,11 @@ function render_(){
 function openLinked(){
   const id=location.hash.match(/^#n=([0-9a-f]{8})$/);if(!id||!loaded)return;
   const n=news.find(x=>x.id===id[1]);
-  if(n)openNews(n);else toast("این خبر هنوز به سایت نرسیده؛ چند دقیقه‌ی دیگر");
+  if(n)openNews(n);else{toast("این خبر در سایت نیست؛ شاید هنوز نرسیده یا حذف شده");go("nf")}
 }
 function go(v){
-  view=VIEWS[v]?v:"home";filter="";q="";$("q").value="";$("sugg").hidden=true;limit=18;current=null;
-  if(location.hash.slice(1)!==view)location.hash=view;
+  view=VIEWS[v]?v:"nf";filter="";q="";$("q").value="";$("sugg").hidden=true;limit=18;current=null;
+  if(view!=="nf"&&location.hash.slice(1)!==view)location.hash=view;
   render();scrollTo(0,0);
   $("tabs").querySelector(`[data-v="${view}"]`)?.scrollIntoView({block:"nearest",inline:"center"});
 }
@@ -2111,6 +2143,56 @@ function toolDirectory(){
 const TOPICS={award:["جوایز و جشنواره",/award|oscar|annie|emmy|bafta|cannes|annecy|winner|nominee|جایزه|اسکار|برنده|نامزد|جشنواره/i],biz:["بیزنس و استودیوها",/box office|acquir|merger|layoff|funding|investment|revenue|فروش|خرید|ادغام|تعدیل|سرمایه/i],rights:["حقوق هنرمند",/union|strike|guild|copyright|lawsuit|sued|labor|اتحادیه|اعتصاب|کپی‌رایت|دادگاه|شکایت/i],making:["چطور ساخته شد",/behind the scenes|making of|breakdown|pipeline|پشت صحنه|چطور ساخته|ساخت/i]};
 const topicsOf=n=>{const t=[n.title,n.original_title,n.summary,n.detail].join(" ");return Object.keys(TOPICS).filter(k=>TOPICS[k][1].test(t))};
 const monthFmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long",year:"numeric"});
+const WIKI_DEFAULT=`# ویکی تیم ارمیا. هر بخش با ## شروع می‌شود؛ خط‌هایی که با - شروع شوند فهرست می‌شوند. این فایل را در گیت‌هاب ویرایش کن.
+## اصطلاح‌های تولید انیمیشن
+- استوری‌بورد: تصویرگری نمای‌به‌نمای داستان پیش از ساخت.
+- انیماتیک: استوری‌بورد زمان‌بندی‌شده همراه صدا، برای دیدن ریتم فیلم.
+- راف (Rough): اولین نسخه‌ی خشن حرکت، فقط برای بررسی زمان‌بندی و ژست.
+- کلین‌آپ (Clean-up): تمیزکردن خط‌ها روی نسخه‌ی راف.
+- این‌بتوین (Inbetween): فریم‌های میانیِ دو ژست کلیدی.
+- کامپوزیت: ترکیب لایه‌ها، افکت و نور برای خروجی نهایی.
+## استاندارد خروجی تیم
+- نرخ فریم: ۲۴ فریم بر ثانیه، مگر در پروژه توافق دیگری شده باشد.
+- اندازه‌ی پیش‌فرض: ۱۹۲۰×۱۰۸۰ با نسبت ۱۶:۹.
+- نام فایل: نام‌پروژه_صحنه_نما_نسخه، مثلاً Hero_S02_C05_v03.
+- نسخه‌ها را هیچ‌وقت روی هم ننویس؛ شماره‌ی نسخه را بالا ببر.
+## ساختار پوشه‌ی پروژه
+- 01_Reference، 02_Storyboard، 03_Assets، 04_Animation، 05_Render، 06_Delivery
+پوشه‌ی نهایی فقط فایل‌های تأییدشده را نگه می‌دارد.
+## قبل از تحویل کار
+- صدا، زیرنویس و نسبت تصویر را یک بار از اول تا آخر ببین.
+- خروجی را روی یک دستگاه دیگر هم پخش کن.
+- نسخه‌ی قابل ویرایش را کنار خروجی نگه دار.
+`,RES_DEFAULT=`# منابع رایگان. هر خط: عنوان | لینک | توضیح کوتاه. این فایل را در گیت‌هاب ویرایش کن.
+Blender | https://www.blender.org | مدل‌سازی، انیمیشن و رندر، کاملاً رایگان
+Krita | https://krita.org | نقاشی دیجیتال و انیمیشن فریم‌به‌فریم
+Pencil2D | https://www.pencil2d.org | انیمیشن دوبعدی ساده و سبک
+OpenToonz | https://opentoonz.github.io | نرم‌افزار انیمیشن دوبعدی حرفه‌ای و متن‌باز
+Synfig Studio | https://www.synfig.org | انیمیشن برداری و حرکت استخوانی
+Poly Haven | https://polyhaven.com | مدل، تکسچر و HDRI رایگان (CC0)
+ambientCG | https://ambientcg.com | تکسچر و متریال رایگان (CC0)
+Freesound | https://freesound.org | افکت و صدای رایگان (مجوزها را بخوان)
+Google Fonts | https://fonts.google.com | فونت رایگان برای پروژه‌ها
+Mixamo | https://www.mixamo.com | ریگ و حرکت‌های آماده برای شخصیت سه‌بعدی
+Internet Archive | https://archive.org | کتاب، فیلم و منبع تاریخی؛ مجوز هر مورد را ببین
+`;
+let wikiText=WIKI_DEFAULT,resText=RES_DEFAULT;
+fetch("wiki.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{if(t&&!/^\s*</.test(t)){wikiText=t;if(view==="wiki")render()}}).catch(()=>{});
+fetch("resources.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{if(t&&!/^\s*</.test(t)){resText=t;if(view==="wiki")render()}}).catch(()=>{});
+const CHALLENGES=["یک چرخه‌ی راه‌رفتن ۸ فریمی","توپ جهنده با حس وزن","لوگوی متحرک ۵ ثانیه‌ای","یک پنل کمیک بدون دیالوگ","طراحی شخصیت با سه شکل ساده","انتقال (Transition) خلاقانه بین دو صحنه","نورپردازی یک صحنه با فقط دو رنگ","یک لوپ بی‌پایان آرام","پوستر فیلمی که وجود ندارد","حرکت یک پرچم یا پارچه","نمای استوری‌بورد از یک تعقیب و گریز","شخصیتی از یک شیء روزمره"];
+function challengeBox(){const w=Math.floor((Date.now()+3.5*3600e3)/604800e3),t=CHALLENGES[w%CHALLENGES.length];
+  return el("div","chal",tile("works"),el("div","",el("small","","چالش این هفته"),el("p","",el("b","",t)," ؛ کارت را در همین صفحه بگذار تا تیم رأی بدهد.")))}
+{const w=RENDER.works;RENDER.works=()=>{const r=w();return[challengeBox(),...(Array.isArray(r)?r:[r])]}}
+RENDER.wiki=function(){
+  const out=[challengeBox()],secs=[];let cur=null;
+  for(const line of wikiText.split("\n")){if(!line.trim()||line.startsWith("# "))continue;if(line.startsWith("## ")){cur={h:line.slice(3).trim(),items:[],p:[]};secs.push(cur)}else if(cur){if(line.startsWith("- "))cur.items.push(line.slice(2));else cur.p.push(line)}}
+  out.push(heading("ویکی تیم",null,"wiki"),el("div","grid agrid",...secs.map(x=>el("div","info ainfo wikibox",el("div","ahead",tile("wiki"),el("strong","",x.h)),...x.p.map(t=>el("p","",t)),x.items.length?el("ul","",...x.items.map(t=>el("li","",t))):null))));
+  const rows=resText.split("\n").filter(l=>l.trim()&&!l.startsWith("#")).map(l=>l.split("|").map(x=>x.trim())).filter(r=>r.length>=2&&/^https:\/\//.test(r[1]));
+  out.push(heading("منابع رایگان",null,"tools"),el("div","grid agrid",...rows.map(([t,u,d])=>{const a=el("a","info ainfo reslink",el("strong","",t),el("p","",d||""),el("small","","باز کردن ↗"));a.href=u;a.target="_blank";a.rel="noopener";return a})));
+  return out};
+RENDER.nf=function(){
+  const f=el("form",""),i=el("input");i.placeholder="دنبال چه می‌گردی؟";i.setAttribute("aria-label","جستجو");f.append(i,btn("big","جستجو",()=>{}));f.onsubmit=e=>{e.preventDefault();if(i.value.trim()){location.hash="";go("home");searchFor(i.value.trim())}};
+  return[el("div","nf",empty("این صفحه پیدا نشد؛ شاید آدرس اشتباه است یا خبر حذف شده."),f,el("div","chips",...["animation","comic","motion","tools","tutorial","wiki"].map(k=>btn("",VIEWS[k][1],()=>go(k)))))]};
 RENDER.download=function(){
   const BOT="ErmiaHub_bot",CH="ErmiaVerse",link=k=>`https://t.me/${BOT}?start=${k}`;
   const card=(k,icon,head,text)=>{const a=el("a","dlcard",el("div","dltop",tile(icon),el("strong","",head)),el("p","",text),el("span","dlgo","باز کردن در تلگرام ‹"));a.href=link(k);a.target="_blank";a.rel="noopener";return a};
@@ -2218,7 +2300,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("
 $("install").replaceChildren(ic("download"));
 $("install").onclick=async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice.catch(()=>{});installEvent=null;$("install").hidden=true};
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}
-{const h=location.hash.slice(1);if(h.startsWith("tool=")){toolName=decodeURIComponent(h.slice(5));view="tool"}else view=VIEWS[h]?h:"home"}
+{const h=location.hash.slice(1);if(h.startsWith("tool=")){toolName=decodeURIComponent(h.slice(5));view="tool"}else view=!h?"home":VIEWS[h]?h:"nf"}
 {const p=new URLSearchParams(location.search).get("q");if(p){$("q").value=p.replaceAll("_"," ");q=norm($("q").value)}}
 paintAccount();render();
 fetch(DATA,{cache:"no-cache"}).then(r=>{if(r.status===404)return"";if(!r.ok)throw 0;return r.text()}).then(t=>{
