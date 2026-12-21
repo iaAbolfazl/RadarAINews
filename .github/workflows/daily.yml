@@ -2,12 +2,14 @@ name: AI news bot
 
 on:
   schedule:
-    - cron: "30 */1 * * *"   # هر روز ۰۹:۰۰ به وقت تهران (زمان‌ها UTC است)
+    - cron: "30 */3 * * *"   # هر ۳ ساعت، در دقیقه‌ی ۳۰ (زمان‌ها UTC است)
   workflow_dispatch:        # دکمه‌ی اجرای دستی
 
 permissions:
   contents: write
-
+concurrency:
+  group: radar-bot
+  cancel-in-progress: false
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -22,11 +24,16 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
       - name: Save sent links
         if: always()
         run: |
           [ -f sent.json ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sent.json archive.jsonl digest.txt
-          git diff --cached --quiet || (git commit -m "update sent links" && git push)
+          git add sent.json archive.jsonl digest.txt sitemap.xml robots.txt
+          [ -d p ] && git add p
+          git diff --cached --quiet && exit 0
+          git commit -m "update sent links"
+          git pull --rebase --autostash
+          git push
