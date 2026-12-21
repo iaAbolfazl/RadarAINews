@@ -1538,7 +1538,7 @@ const extras=()=>[pollBox(),topWorkBox(),badgesBox()].filter(Boolean);
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
   setTimeout(()=>e.target.classList.remove("rv","in"),900)}),{rootMargin:"0px 0px -6% 0px"}):null;
-function fitRails(){document.querySelectorAll(".userrail,.siderail").forEach(r=>{r.style.position="static";const fits=r.offsetHeight<=innerHeight-100;r.style.position=fits?"sticky":"static"})}
+function fitRails(){document.querySelectorAll(".userrail,.siderail").forEach(r=>{r.style.position="sticky";r.style.top=Math.min(84,innerHeight-r.offsetHeight-16)+"px"})}
 addEventListener("resize",()=>{clearTimeout(window._fr);window._fr=setTimeout(fitRails,150)});
 function reveal(){
   if(!io||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
